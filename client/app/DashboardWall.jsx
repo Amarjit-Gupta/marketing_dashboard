@@ -27,14 +27,15 @@ const DashboardWall = () => {
   // }, []);
 
 
-  // // temporary code for stop ui
   useEffect(() => {
     const id = setInterval(() => {
-      setActive(0);
+      setActive((cur) => {
+        setPrev(cur);
+        return (cur + 1) % DASHBOARDS.length;
+      });
     }, ROTATE_MS);  // ROTATE_MS ye var rakho yaha
     return () => clearInterval(id);
   }, []);
-  // // yaha tak temporary
 
 
   // clear the outgoing layer once its transition finishes
