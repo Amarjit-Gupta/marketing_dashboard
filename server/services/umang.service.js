@@ -3,9 +3,31 @@ import { BetaAnalyticsDataClient } from "@google-analytics/data";
 import { GoogleAdsApi } from "google-ads-api";
 import Mailchimp from "mailchimp-api-v3";
 
-const analyticsDataClient = new BetaAnalyticsDataClient({
-  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS_UMANG_GLOBAL,
-});
+const credential = process.env.GOOGLE_APPLICATION_CREDENTIALS_UMANG_GLOBAL;
+
+if (!credential) {
+  throw new Error(
+    "GOOGLE_APPLICATION_CREDENTIALS_UMANG_GLOBAL is not set."
+  );
+}
+
+let analyticsDataClient;
+
+try {
+  const config = credential.trim().startsWith("{")
+    ? {
+        credentials: JSON.parse(credential),
+      }
+    : {
+        keyFilename: credential,
+      };
+
+  analyticsDataClient = new BetaAnalyticsDataClient(config);
+} catch (error) {
+  throw new Error(
+    `Failed to initialize GA4 client: ${error.message}`
+  );
+}
 
 export const fetchUmangGA4Data = async () => {
   try {

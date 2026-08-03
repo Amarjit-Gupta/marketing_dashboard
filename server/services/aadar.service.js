@@ -2,9 +2,31 @@
 import { BetaAnalyticsDataClient } from "@google-analytics/data";
 import { GoogleAdsApi } from "google-ads-api";
 
-const analyticsDataClient = new BetaAnalyticsDataClient({
-  keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS_AADAR,
-});
+const credential = process.env.GOOGLE_APPLICATION_CREDENTIALS_AADAR;
+
+if (!credential) {
+  throw new Error(
+    "GOOGLE_APPLICATION_CREDENTIALS_AADAR is not set."
+  );
+}
+
+let analyticsDataClient;
+
+try {
+  const config = credential.trim().startsWith("{")
+    ? {
+        credentials: JSON.parse(credential),
+      }
+    : {
+        keyFilename: credential,
+      };
+
+  analyticsDataClient = new BetaAnalyticsDataClient(config);
+} catch (error) {
+  throw new Error(
+    `Failed to initialize GA4 client: ${error.message}`
+  );
+}
 
 export const fetchAadarGA4Data = async () => {
   try {
