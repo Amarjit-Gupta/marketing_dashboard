@@ -4,10 +4,10 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import { createMarketingDashboardTable } from "./model/dashboard/marketingDashboard.model.js";
 import marketingDashboardRoute from "./route/marketingDashboard.route.js";
-import automation from "./automation/cron.js";
 import umangRouter from "./route/umang.route.js";
 import integersRouter from "./route/integers.route.js";
 import aadarRouter from "./route/aadar.route.js";
+import cronRoute from "./route/cron.route.js";
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -42,13 +42,13 @@ app.use("/api/integers", integersRouter);
 // aadar
 app.use("/api/aadar", aadarRouter);
 
+app.use("/api", cronRoute);
+
 const startServer = async () => {
   try {
     await connectDB();
 
     await createMarketingDashboardTable();
-
-    automation();
 
     app.listen(port, () => {
       console.log(`Server running on port ${port}`);
