@@ -48,7 +48,7 @@ const startServer = async () => {
 
     await createMarketingDashboardTable();
 
-    // automation();  // temporary comment
+    automation();
 
     app.listen(port, () => {
       console.log(`Server running on port ${port}`);
